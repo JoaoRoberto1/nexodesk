@@ -4,7 +4,9 @@ Plataforma de gestão de chamados, suporte técnico e solicitações internas, c
 
 ## Etapa atual
 
-Base importada e nome visível ajustado para NexoDesk. O visual e os módulos existentes ainda seguem a base inicial; as personalizações serão feitas em etapas pequenas, com revisão antes de ampliar o escopo.
+Base importada e nome visível ajustado para NexoDesk. Os módulos e a estrutura das telas seguem a base inicial; as personalizações são feitas em etapas pequenas, com revisão antes de ampliar o escopo.
+
+O seletor de tema oferece **Claro**, **Escuro** e **Sistema** em português e inglês. Novos visitantes começam no tema claro; a escolha é salva no navegador. O tema escuro usa superfícies em azul acinzentado, com separação entre fundo, cards e campos. Se o armazenamento estiver indisponível, a troca continua funcionando durante a sessão da página.
 
 A aplicação usa Next.js, React, TypeScript, Tailwind CSS e SQLite. Esta etapa foi verificada com Node.js **v26.15.1**.
 
@@ -31,6 +33,8 @@ O banco SQLite e os arquivos enviados são criados em `data/`, diretório ignora
 ## Verificações desta etapa
 
 Build e verificações no navegador concluídos: páginas em PT/EN, formulários, visualização móvel em 390 e 320 pixels, login/logout e endpoint de saúde com SQLite. Nenhuma exceção JavaScript foi registrada nesses fluxos.
+
+Os temas também foram verificados no desktop e no celular: seleção por teclado, preferência salva, acompanhamento do sistema, sincronização entre abas, armazenamento bloqueado e contraste de textos e campos representativos.
 
 Para repetir a compilação e executar a análise estática:
 
