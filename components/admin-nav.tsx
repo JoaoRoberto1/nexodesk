@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { logout } from "@/lib/actions";
 import { NAV_COOKIE } from "@/lib/admin-panels";
@@ -21,6 +21,7 @@ import {
   type NotificationPermissionState,
 } from "@/components/use-admin-notifications";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { LanguageToggle } from "@/components/language-toggle";
 
 const DISMISSED_KEY = "admin-notification-banner-dismissed";
 
@@ -64,7 +65,7 @@ export type AdminNavLabels = {
   appName: string;
   logout: string;
   language: string;
-  theme: { light: string; dark: string; system: string };
+  theme: Dict["nav"]["theme"];
   openMenu: string;
   closeMenu: string;
   collapseMenu: string;
@@ -145,14 +146,12 @@ export function AdminNav({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const router = useRouter();
   const isDesktop = useIsDesktop();
   const filtersCtx = useOptionalAdminFilters();
   const rightPanelOpen = filtersCtx?.visibleHere ?? false;
   const refreshing = filtersCtx?.pending ?? false;
   const [navOpen, setNavOpen] = useState(initialNavOpen);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const otherLocale: Locale = lang === "pt" ? "en" : "pt";
   const permission = useNotificationPermission();
   const [dismissed, setDismissed] = useState<NotificationPermissionState | null>(
     () => (typeof window === "undefined" ? null : readDismissed())
@@ -206,12 +205,6 @@ export function AdminNav({
   const wideMain =
     pathname === `/${lang}/admin/tickets` ||
     pathname.startsWith(`/${lang}/admin/tickets/`);
-
-  function switchLanguage() {
-    const segments = pathname.split("/");
-    segments[1] = otherLocale;
-    router.push(segments.join("/"));
-  }
 
   const brand = (
     <span className="flex min-w-0 items-center gap-2.5 text-[15px] font-semibold leading-none tracking-tight text-zinc-900 dark:text-zinc-50">
@@ -372,15 +365,8 @@ export function AdminNav({
 
           <div className="shrink-0 space-y-2 border-t border-zinc-200 p-3 dark:border-zinc-800">
             <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={switchLanguage}
-                className="rounded-md border border-zinc-200 px-2.5 py-1.5 text-xs font-semibold uppercase text-zinc-600 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900"
-                title={labels.language}
-              >
-                {otherLocale}
-              </button>
-              <ThemeToggle labels={labels.theme} />
+              <LanguageToggle lang={lang} label={labels.language} />
+              <ThemeToggle labels={labels.theme} compact />
               <Link
                 href={`/${lang}`}
                 className="w-full py-1 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
