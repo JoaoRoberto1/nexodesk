@@ -17,6 +17,7 @@ export function MatriculaInput({
   required = false,
   placeholder,
   errorMessage,
+  showValidation = false,
   autoComplete = "off",
   maxDigits,
   validate,
@@ -26,18 +27,20 @@ export function MatriculaInput({
   required?: boolean;
   placeholder?: string;
   errorMessage?: string;
+  showValidation?: boolean;
   autoComplete?: string;
   maxDigits: number;
   validate?: (value: string) => boolean;
 }) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
+  const errorId = `${inputId}-error`;
   const [value, setValue] = useState("");
   const [touched, setTouched] = useState(false);
 
   const digits = onlyDigits(value);
   const check = validate ?? ((v: string) => isValidMatricula(v, maxDigits));
-  const invalid = touched && digits.length > 0 && !check(digits);
+  const invalid = (touched || showValidation) && digits.length > 0 && !check(digits);
 
   return (
     <div>
@@ -55,10 +58,12 @@ export function MatriculaInput({
         // reaches onChange (which strips to digits and caps at maxDigits).
         maxLength={maxDigits <= 4 ? maxDigits : maxDigits + 8}
         aria-invalid={invalid || undefined}
+        aria-describedby={invalid && errorMessage ? errorId : undefined}
         className={baseClass}
       />
       {invalid && errorMessage && (
         <p
+          id={errorId}
           role="alert"
           className="mt-1 text-xs font-medium text-red-600 dark:text-red-400"
         >

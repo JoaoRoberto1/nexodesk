@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import type { Dict, Locale } from "@/lib/i18n";
 import { isValidRequesterCode, onlyDigits } from "@/lib/utils";
 import { SubmitButton } from "./submit-button";
@@ -16,12 +17,14 @@ export function MatriculaSearch({
   matriculaDigits: number;
 }) {
   const router = useRouter();
+  const [submitted, setSubmitted] = useState(false);
 
   return (
     <form
       className="flex flex-col gap-3 sm:flex-row"
       onSubmit={(e) => {
         e.preventDefault();
+        setSubmitted(true);
         const code = onlyDigits(
           String(new FormData(e.currentTarget).get("matricula") ?? "")
         );
@@ -41,6 +44,7 @@ export function MatriculaSearch({
           required
           placeholder={dict.ticket.fields.matriculaPlaceholder}
           errorMessage={dict.ticket.matriculaInvalid}
+          showValidation={submitted}
           maxDigits={11}
           validate={(v) => isValidRequesterCode(v, matriculaDigits)}
         />

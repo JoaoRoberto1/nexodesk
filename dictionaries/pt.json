@@ -50,7 +50,32 @@
     "adminDesc": "Acesse o painel com estatísticas e gestão.",
     "open": "Abrir",
     "track": "Acompanhar",
-    "access": "Acessar"
+    "access": "Acessar",
+    "portal": {
+      "eyebrow": "Central de atendimento",
+      "title": "Seu suporte,",
+      "titleAccent": "em um só lugar.",
+      "description": "Conecte sua necessidade à equipe certa. Abra um chamado e acompanhe cada resposta até a solução.",
+      "trackingDescription": "Consulte suas solicitações e acompanhe as respostas da equipe em um só lugar.",
+      "itService": "Suporte de TI",
+      "maintenanceService": "Manutenção",
+      "prepare": "Tenha sua matrícula e uma foto do problema em mãos.",
+      "trackHeading": "Já abriu um chamado?",
+      "trackDescription": "Use a mesma matrícula informada na abertura para consultar o andamento e as respostas.",
+      "trackLink": "Ir para acompanhamento",
+      "howTitle": "Do pedido à solução",
+      "steps": [
+        { "title": "Conte o que aconteceu", "description": "Informe seus dados, descreva o problema e anexe uma foto." },
+        { "title": "Envie para a equipe", "description": "Seu chamado fica registrado para análise e atendimento." },
+        { "title": "Acompanhe a solução", "description": "Consulte as respostas e converse com a equipe usando sua matrícula." }
+      ],
+      "complaintHeading": "Canal de denúncias",
+      "complaintDescription": "Registre um relato de forma anônima. Guarde o código recebido para acompanhar as respostas.",
+      "complaintTrackLink": "Já tenho um código",
+      "adminHeading": "Faz parte da equipe de atendimento?",
+      "adminDescription": "Organize solicitações e acompanhe os indicadores no painel.",
+      "adminLink": "Acessar painel"
+    }
   },
   "common": {
     "back": "Voltar",

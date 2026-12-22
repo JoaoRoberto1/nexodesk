@@ -1,127 +1,145 @@
 import Link from "next/link";
 import { getDict, getLocale } from "@/lib/i18n";
 import { features, ticketsEnabled } from "@/lib/features";
+import { getSettings } from "@/lib/store";
+import { MatriculaSearch } from "@/components/matricula-search";
+
+function ArrowRight() {
+  return (
+    <svg aria-hidden="true" className="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth="1.8" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+    </svg>
+  );
+}
 
 export default async function HomePage() {
-  const dict = await getDict();
-  const locale = await getLocale();
-
-  const cards = [
-    ...(ticketsEnabled
-      ? [
-          {
-            href: `/${locale}/new/ticket`,
-            title: dict.home.ticketTitle,
-            desc: dict.home.ticketDesc,
-            action: dict.home.open,
-            icon: (
-              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" strokeWidth="1.8" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
-              </svg>
-            ),
-          },
-        ]
-      : []),
-    ...(features.complaintsEnabled
-      ? [
-          {
-            href: `/${locale}/new/complaint`,
-            title: dict.home.complaintTitle,
-            desc: dict.home.complaintDesc,
-            action: dict.home.open,
-            icon: (
-              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" strokeWidth="1.8" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
-              </svg>
-            ),
-          },
-        ]
-      : []),
-    {
-      href: `/${locale}/track/ticket`,
-      title: dict.home.trackTitle,
-      desc: dict.home.trackDesc,
-      action: dict.home.track,
-      icon: (
-        <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" strokeWidth="1.8" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
-          <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-        </svg>
-      ),
-    },
-    ...(features.complaintsEnabled
-      ? [
-          {
-            href: `/${locale}/track/complaint`,
-            title: dict.home.trackComplaintTitle,
-            desc: dict.home.trackComplaintDesc,
-            action: dict.home.track,
-            icon: (
-              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" strokeWidth="1.8" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5zm6-10.125a1.875 1.875 0 11-3.75 0 1.875 1.875 0 013.75 0zm1.294 6.336a6.721 6.721 0 01-3.17.789 6.721 6.721 0 01-3.168-.789 3.376 3.376 0 016.338 0z" />
-              </svg>
-            ),
-          },
-        ]
-      : []),
-    {
-      href: `/${locale}/admin/login`,
-      title: dict.home.adminTitle,
-      desc: dict.home.adminDesc,
-      action: dict.home.access,
-      icon: (
-        <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" strokeWidth="1.8" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
-        </svg>
-      ),
-    },
+  const [dict, locale, settings] = await Promise.all([
+    getDict(),
+    getLocale(),
+    getSettings(),
+  ]);
+  const portal = dict.home.portal;
+  const services = [
+    ...(features.itTicketsEnabled ? [portal.itService] : []),
+    ...(features.maintenanceTicketsEnabled ? [portal.maintenanceService] : []),
   ];
 
   return (
-    <div>
-      <section className="py-10 text-center sm:py-14">
-        <h1 className="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-50">
-          {dict.appName}
-        </h1>
-        <p className="mx-auto mt-3 max-w-xl text-base text-zinc-600 sm:text-lg dark:text-zinc-400">
-          {dict.appDescription}
-        </p>
+    <div className="pb-4">
+      <section aria-labelledby="portal-title" className="grid items-center gap-10 py-6 sm:py-10 lg:grid-cols-[1.15fr_1fr] lg:gap-12 lg:py-14">
+        <div className="min-w-0">
+          <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
+            {portal.eyebrow}
+          </p>
+          <h1 id="portal-title" className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl">
+            {portal.title}
+            <span className="mt-1 block text-accent">{portal.titleAccent}</span>
+          </h1>
+          <p className="mt-5 max-w-md text-base leading-7 text-zinc-600 dark:text-zinc-300">
+            {ticketsEnabled ? portal.description : portal.trackingDescription}
+          </p>
+
+          {services.length > 0 && (
+            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-zinc-600 dark:text-zinc-300">
+              {services.map((service) => (
+                <li key={service} className="flex items-center gap-2">
+                  <svg aria-hidden="true" className="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="m5 12 4 4L19 6" />
+                  </svg>
+                  {service}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {ticketsEnabled && (
+            <div className="mt-7">
+              <Link href={`/${locale}/new/ticket`} className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent/90">
+                {dict.home.ticketTitle}
+                <ArrowRight />
+              </Link>
+              <p className="mt-3 max-w-sm text-xs leading-5 text-zinc-500 dark:text-zinc-400">
+                {portal.prepare}
+              </p>
+            </div>
+          )}
+        </div>
+
+        <section aria-labelledby="quick-track-title" className="relative min-w-0 overflow-hidden rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-8">
+          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-accent" />
+          <div aria-hidden="true" className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-accent">
+            <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <circle cx="10.5" cy="10.5" r="6.5" />
+              <path strokeLinecap="round" d="m16 16 4.5 4.5M8 10.5h5m-5-3h3" />
+            </svg>
+          </div>
+          <h2 id="quick-track-title" className="text-xl font-semibold tracking-tight text-foreground">
+            {portal.trackHeading}
+          </h2>
+          <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-300">
+            {portal.trackDescription}
+          </p>
+          <div className="mt-6">
+            <MatriculaSearch dict={dict} lang={locale} matriculaDigits={settings.matriculaDigits} />
+          </div>
+          <div className="mt-6 border-t border-border pt-4">
+            <Link href={`/${locale}/track/ticket`} className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline">
+              {portal.trackLink}
+              <ArrowRight />
+            </Link>
+          </div>
+        </section>
       </section>
 
-      <section className="pb-10">
-        <h2 className="mb-6 text-center text-xl font-semibold text-zinc-900 sm:text-2xl dark:text-zinc-50">
-          {dict.home.title}
-        </h2>
-        <p className="mb-8 text-center text-sm text-zinc-500 dark:text-zinc-400">
-          {dict.home.subtitle}
-        </p>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {cards.map((card) => (
-            <Link
-              key={card.href}
-              href={card.href}
-              className="group flex flex-col justify-between rounded-lg border border-zinc-200 bg-white p-6 transition-all hover:border-zinc-900 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-600"
-            >
-              <div>
-                <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-zinc-100 text-zinc-900 group-hover:bg-zinc-900 group-hover:text-white dark:bg-zinc-800 dark:text-zinc-100 dark:group-hover:bg-zinc-50 dark:group-hover:text-zinc-900">
-                  {card.icon}
+      {ticketsEnabled && (
+        <section aria-labelledby="how-it-works-title" className="border-y border-border py-7 sm:py-8">
+          <h2 id="how-it-works-title" className="text-sm font-semibold text-foreground">
+            {portal.howTitle}
+          </h2>
+          <ol className="mt-5 grid gap-6 sm:grid-cols-3 sm:gap-8">
+            {portal.steps.map((step, index) => (
+              <li key={step.title} className="flex items-start gap-3">
+                <span aria-hidden="true" className="pt-0.5 font-mono text-sm font-medium text-accent">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3 className="text-sm font-semibold text-foreground">{step.title}</h3>
+                  <p className="mt-1 text-sm leading-6 text-zinc-600 dark:text-zinc-300">{step.description}</p>
                 </div>
-                <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
-                  {card.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-                  {card.desc}
-                </p>
-              </div>
-              <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-zinc-900 group-hover:underline dark:text-zinc-50">
-                {card.action}
-                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                </svg>
-              </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {features.complaintsEnabled && (
+        <section aria-labelledby="complaint-channel-title" className="mt-8 flex flex-col gap-6 rounded-2xl border border-border bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+          <div className="max-w-md">
+            <h2 id="complaint-channel-title" className="text-lg font-semibold text-foreground">{portal.complaintHeading}</h2>
+            <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-300">{portal.complaintDescription}</p>
+          </div>
+          <div className="flex shrink-0 flex-col items-start gap-3">
+            <Link href={`/${locale}/new/complaint`} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-accent/10">
+              {dict.home.complaintTitle}
+              <ArrowRight />
             </Link>
-          ))}
+            <Link href={`/${locale}/track/complaint`} className="inline-flex min-h-9 items-center gap-2 text-sm font-medium text-accent hover:underline">
+              {portal.complaintTrackLink}
+              <ArrowRight />
+            </Link>
+          </div>
+        </section>
+      )}
+
+      <section aria-labelledby="support-team-title" className="mt-8 flex flex-col gap-3 px-1 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 id="support-team-title" className="text-sm font-semibold text-foreground">{portal.adminHeading}</h2>
+          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{portal.adminDescription}</p>
         </div>
+        <Link href={`/${locale}/admin`} className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-medium text-accent hover:underline">
+          {portal.adminLink}
+          <ArrowRight />
+        </Link>
       </section>
     </div>
   );

@@ -50,7 +50,32 @@
     "adminDesc": "Access the dashboard with statistics and management.",
     "open": "Open",
     "track": "Track",
-    "access": "Access"
+    "access": "Access",
+    "portal": {
+      "eyebrow": "Support center",
+      "title": "Your support,",
+      "titleAccent": "all in one place.",
+      "description": "Connect with the right team. Open a ticket and follow every response through to resolution.",
+      "trackingDescription": "Check your requests and follow your team's responses, all in one place.",
+      "itService": "IT support",
+      "maintenanceService": "Maintenance",
+      "prepare": "Have your registration number and a photo of the issue ready.",
+      "trackHeading": "Already opened a ticket?",
+      "trackDescription": "Use the registration number you provided when opening your ticket to check progress and responses.",
+      "trackLink": "Go to ticket tracking",
+      "howTitle": "From request to resolution",
+      "steps": [
+        { "title": "Tell us what happened", "description": "Enter your details, describe the issue and attach a photo." },
+        { "title": "Send it to the team", "description": "Your ticket is recorded for review and support." },
+        { "title": "Follow the resolution", "description": "Read responses and talk to the team using your registration number." }
+      ],
+      "complaintHeading": "Complaint channel",
+      "complaintDescription": "Submit an anonymous report. Keep the code you receive to follow responses.",
+      "complaintTrackLink": "I already have a code",
+      "adminHeading": "Part of the support team?",
+      "adminDescription": "Manage requests and monitor key metrics in the dashboard.",
+      "adminLink": "Access dashboard"
+    }
   },
   "common": {
     "back": "Back",
