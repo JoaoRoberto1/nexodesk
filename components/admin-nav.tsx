@@ -226,7 +226,7 @@ export function AdminNav({
           />
         </span>
       ) : (
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-zinc-900 text-xs font-bold text-white dark:bg-zinc-50 dark:text-zinc-900">
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-accent text-xs font-bold text-accent-foreground">
           {labels.appName.charAt(0)}
         </span>
       )}
@@ -235,7 +235,7 @@ export function AdminNav({
   );
 
   return (
-    <div className="min-h-dvh bg-zinc-50/60 dark:bg-black">
+    <div className="min-h-dvh bg-background">
       {/* Top bar, full width. On desktop its corners are the left menu and
           right filter panel headers; only the panels below them slide. */}
       <header className="sticky top-0 z-40 flex h-14 items-stretch border-b border-zinc-200 bg-white/90 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/90">
@@ -351,7 +351,7 @@ export function AdminNav({
                           aria-current={active ? "page" : undefined}
                           className={`flex items-center gap-2.5 rounded-md px-2 py-1.5 text-sm font-medium transition-colors ${
                             active
-                              ? "bg-zinc-100 text-zinc-900 dark:bg-zinc-800/80 dark:text-zinc-50"
+                              ? "bg-accent/10 text-accent ring-1 ring-inset ring-accent/25"
                               : "text-zinc-500 hover:bg-zinc-50 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-50"
                           }`}
                         >
@@ -371,7 +371,7 @@ export function AdminNav({
           </nav>
 
           <div className="shrink-0 space-y-2 border-t border-zinc-200 p-3 dark:border-zinc-800">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={switchLanguage}
@@ -383,7 +383,7 @@ export function AdminNav({
               <ThemeToggle labels={labels.theme} />
               <Link
                 href={`/${lang}`}
-                className="ml-auto text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
+                className="w-full py-1 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
               >
                 {labels.backToSite} ↗
               </Link>

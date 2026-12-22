@@ -52,13 +52,13 @@ function StatCard({
   const box = {
     default: "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950",
     accent:
-      "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900",
+      "border-accent/35 bg-accent/10 text-foreground",
     danger: "border-red-300 bg-red-50 dark:border-red-900 dark:bg-red-950/40",
     good: "border-emerald-200 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950/40",
   }[tone];
   const sub =
     tone === "accent"
-      ? "text-white/75 dark:text-zinc-600"
+      ? "text-accent"
       : "text-zinc-500 dark:text-zinc-400";
   const num =
     tone === "danger"

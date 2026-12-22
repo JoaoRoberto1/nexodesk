@@ -1,60 +1,49 @@
 "use client";
 
+import { useId } from "react";
 import { useTheme, type Theme } from "@/components/theme-provider";
 
-const ORDER: Theme[] = ["light", "dark", "system"];
-
-const ICONS: Record<Theme, React.ReactNode> = {
-  light: (
-    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth="1.8" stroke="currentColor">
-      <circle cx="12" cy="12" r="4" strokeLinecap="round" strokeLinejoin="round" />
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
-      />
-    </svg>
-  ),
-  dark: (
-    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth="1.8" stroke="currentColor">
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"
-      />
-    </svg>
-  ),
-  system: (
-    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth="1.8" stroke="currentColor">
-      <rect x="3" y="4" width="18" height="12" rx="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      <path strokeLinecap="round" strokeLinejoin="round" d="M8 20h8M12 16v4" />
-    </svg>
-  ),
-};
+const THEMES: Theme[] = ["light", "dark", "system"];
 
 export function ThemeToggle({
   labels,
   className = "",
+  compact = false,
 }: {
-  labels: { light: string; dark: string; system: string };
+  labels: { label?: string; light: string; dark: string; system: string };
   className?: string;
+  compact?: boolean;
 }) {
   const { theme, setTheme } = useTheme();
-
-  function cycle() {
-    const next = ORDER[(ORDER.indexOf(theme) + 1) % ORDER.length];
-    setTheme(next);
-  }
+  const id = useId();
 
   return (
-    <button
-      type="button"
-      onClick={cycle}
-      className={`rounded-md border border-zinc-200 p-2 text-zinc-600 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900 ${className}`}
-      title={labels[theme]}
-      aria-label={labels[theme]}
-    >
-      {ICONS[theme]}
-    </button>
+    <div className={`relative shrink-0 ${compact ? "w-[6.5rem]" : "w-[7.5rem]"} ${className}`}>
+      <label htmlFor={id} className="sr-only">
+        {labels.label ?? labels.system}
+      </label>
+      <select
+        id={id}
+        value={theme}
+        onChange={(event) => setTheme(event.target.value as Theme)}
+        className="min-h-10 w-full cursor-pointer appearance-none rounded-lg border border-zinc-300 bg-surface py-2 pl-3 pr-8 text-sm font-medium text-foreground transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:border-zinc-700 dark:hover:border-accent"
+      >
+        {THEMES.map((option) => (
+          <option key={option} value={option}>
+            {labels[option]}
+          </option>
+        ))}
+      </select>
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground"
+        fill="none"
+        viewBox="0 0 24 24"
+        strokeWidth="1.8"
+        stroke="currentColor"
+      >
+        <path strokeLinecap="round" strokeLinejoin="round" d="m6 9 6 6 6-6" />
+      </svg>
+    </div>
   );
 }

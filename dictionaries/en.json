@@ -29,9 +29,10 @@
     "privacy": "Privacy",
     "terms": "Terms of use",
     "theme": {
-      "light": "Light theme",
-      "dark": "Dark theme",
-      "system": "System theme"
+      "label": "Theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
     }
   },
   "home": {

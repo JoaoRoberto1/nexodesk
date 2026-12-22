@@ -30,7 +30,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#18181b",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3f6fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#1b283b" },
+  ],
 };
 
 export default async function RootLayout({
@@ -51,12 +54,12 @@ export default async function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-full flex flex-col bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+      <body className="min-h-full flex flex-col bg-background text-foreground">
         <ThemeProvider>
           <SiteChrome
             header={<Nav dict={dict} lang={locale} logo={settings.logoPath} />}
             footer={
-              <footer className="border-t border-zinc-200 py-6 text-center text-sm text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+              <footer className="border-t border-border bg-surface py-6 text-center text-sm text-zinc-500 dark:text-zinc-400">
                 <p>
                   {dict.appName} · {dict.tagline}
                 </p>

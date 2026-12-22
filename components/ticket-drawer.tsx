@@ -57,7 +57,7 @@ export function TicketDrawer({
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
-        className="relative flex h-full w-full flex-col bg-zinc-50 outline-none motion-safe:animate-slide-in-right sm:max-w-2xl sm:border-l sm:border-zinc-200 sm:shadow-2xl dark:bg-zinc-950 dark:sm:border-zinc-800"
+        className="relative flex h-full w-full flex-col bg-background outline-none motion-safe:animate-slide-in-right sm:max-w-2xl sm:border-l sm:border-zinc-200 sm:shadow-2xl dark:sm:border-zinc-800"
       >
         <div className="flex h-14 shrink-0 items-center gap-2 border-b border-zinc-200 bg-white px-2 sm:px-5 dark:border-zinc-800 dark:bg-zinc-950">
           <button
