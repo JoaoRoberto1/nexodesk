@@ -32,6 +32,23 @@ Copie o arquivo de ambiente apenas no primeiro preparo, preservando suas configu
 
 O banco SQLite e os arquivos enviados são criados em `data/`, diretório ignorado pelo Git. O arquivo `.env` também é ignorado.
 
+## Dados de demonstração
+
+Para preencher o ambiente local com cenários fictícios para capturas do portfólio:
+
+```powershell
+npm run demo:seed -- --dry-run
+npm run demo:seed
+```
+
+A demonstração contém 72 chamados (8 abertos, 16 em andamento e 48 concluídos), 4 unidades, 6 áreas, 3 técnicos, catálogos de peças e serviços e 4 relatos administrativos. Os chamados têm conversas, anexos ilustrativos e datas distribuídas pelos últimos meses. Os indicadores representam apenas esses exemplos, não resultados de atendimento reais.
+
+O script carrega a configuração local da aplicação, recusa `NODE_ENV=production` e cria um backup consistente do banco existente em `data/backups/` antes de inserir os registros. A inserção usa uma transação, preserva cadastros anteriores e registra o lote de demonstração: executar novamente não duplica nem redefine dados ou datas. Banco, backups e anexos gerados permanecem fora do Git.
+
+Use o login administrativo já existente. As contas dos técnicos servem para os responsáveis dos chamados e recebem senhas aleatórias não divulgadas. Com a configuração padrão de quatro dígitos, a matrícula `8000` permite experimentar o acompanhamento público; o código `DEMO-0001` abre um relato fictício. O comando também informa um link para um chamado detalhado.
+
+Para as capturas, abra o painel, remova filtros anteriores e experimente os temas claro e escuro. A lista de chamados e o detalhe com histórico oferecem outras telas para mostrar no portfólio.
+
 ## Verificações desta etapa
 
 Build e verificações no navegador concluídos: páginas em PT/EN, formulários, visualização móvel em 390 e 320 pixels, login/logout e endpoint de saúde com SQLite. Nenhuma exceção JavaScript foi registrada nesses fluxos.
