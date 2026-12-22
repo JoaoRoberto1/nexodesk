@@ -1,0 +1,55 @@
+# NexoDesk
+
+Plataforma de gestão de chamados, suporte técnico e solicitações internas, com painel administrativo e interface em português e inglês.
+
+## Etapa atual
+
+Base importada e nome visível ajustado para NexoDesk. O visual e os módulos existentes ainda seguem a base inicial; as personalizações serão feitas em etapas pequenas, com revisão antes de ampliar o escopo.
+
+A aplicação usa Next.js, React, TypeScript, Tailwind CSS e SQLite. Esta etapa foi verificada com Node.js **v26.15.1**.
+
+## Executar localmente
+
+Requisito: **Node.js 24 ou superior** e npm.
+
+No PowerShell, dentro do repositório:
+
+```powershell
+npm ci --ignore-scripts
+Copy-Item .env.example .env
+npm run dev -- --hostname 127.0.0.1 --port 3001
+```
+
+Copie o arquivo de ambiente apenas no primeiro preparo, preservando suas configurações nas próximas execuções.
+
+- Página pública: [http://127.0.0.1:3001/pt](http://127.0.0.1:3001/pt)
+- Administração: [http://127.0.0.1:3001/pt/admin](http://127.0.0.1:3001/pt/admin)
+- Acesso inicial: usuário `admin`, senha `admin123`, **somente para desenvolvimento local**.
+
+O banco SQLite e os arquivos enviados são criados em `data/`, diretório ignorado pelo Git. O arquivo `.env` também é ignorado.
+
+## Verificações desta etapa
+
+Build e verificações no navegador concluídos: páginas em PT/EN, formulários, visualização móvel em 390 e 320 pixels, login/logout e endpoint de saúde com SQLite. Nenhuma exceção JavaScript foi registrada nesses fluxos.
+
+Para repetir a compilação e executar a análise estática:
+
+```powershell
+npm run build
+npm run lint
+```
+
+Os nomes nos arquivos de Docker, Jenkins e cPanel foram ajustados para NexoDesk. O diretório de dados em produção é `../nexodesk-db`. A implantação **não foi configurada nem testada** nesta etapa.
+
+## Próximos passos
+
+1. Definir a identidade visual e revisar a primeira tela.
+2. Revisar o fluxo de abertura, acompanhamento e atendimento de chamados.
+3. Desenvolver melhorias próprias, uma entrega por vez.
+4. Preparar a demonstração e a apresentação no portfólio.
+
+Cada etapa terá uma pausa para revisão. Commits e pushes serão feitos somente quando solicitados, sempre um commit seguido do seu push.
+
+## Licença
+
+Distribuído sob a [licença MIT](LICENSE). Os avisos obrigatórios da licença foram preservados.
