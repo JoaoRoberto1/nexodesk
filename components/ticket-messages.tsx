@@ -22,6 +22,8 @@ export function TicketMessages({
   dict: Dict;
   locale: Locale;
 }) {
+  const openingIndex = ticket.messages.findIndex((message) => message.action === "open");
+
   return (
     <ol className="relative space-y-6 border-l-2 border-zinc-200 pl-6 dark:border-zinc-700">
       {ticket.messages.map((msg, i) => {
@@ -30,9 +32,12 @@ export function TicketMessages({
           msg.action === "assume" ||
           msg.action === "forward" ||
           msg.action === "release";
+        const isReopen = msg.action === "open" && i !== openingIndex;
         const actionLabel =
           msg.action === "open"
-            ? dict.ticket.messages.created
+            ? isReopen
+              ? dict.ticket.messages.reopened
+              : dict.ticket.messages.created
             : msg.action === "close"
               ? dict.ticket.messages.closed
               : msg.action === "assume"
@@ -44,7 +49,6 @@ export function TicketMessages({
                     : msg.action === "message"
                       ? null
                       : dict.ticket.messages.reopened;
-        const isReopen = msg.action === "open" && isUser;
         const dotColor =
           DOT_COLOR_BY_ACTION[msg.action] ??
           (msg.action === "open"

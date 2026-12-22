@@ -108,9 +108,10 @@ function typeColor(type: string): string {
 
 function messageActionLabel(
   messagesDict: Record<string, string>,
-  action: string
+  action: string,
+  isReopen: boolean
 ): string {
-  if (action === "open") return messagesDict.created;
+  if (action === "open") return isReopen ? messagesDict.reopened : messagesDict.created;
   if (action === "close") return messagesDict.closed;
   if (action === "assume") return messagesDict.assumed;
   if (action === "release") return messagesDict.released;
@@ -345,6 +346,8 @@ function MessageHistory({
   photos: boolean;
   images: Map<string, Buffer>;
 }) {
+  const openingIndex = messages.findIndex((message) => message.action === "open");
+
   return (
     <View>
       <SectionTitle>{d.report.history}</SectionTitle>
@@ -358,7 +361,11 @@ function MessageHistory({
           m.sender === "admin"
             ? m.senderName || d.common.admin
             : userLabel ?? d.common.anonymous;
-        const actionLabel = messageActionLabel(messagesDict, m.action);
+        const actionLabel = messageActionLabel(
+          messagesDict,
+          m.action,
+          m.action === "open" && idx !== openingIndex
+        );
         const forwardText =
           m.action === "forward" && m.content
             ? `${messagesDict.forwardedTo}: ${m.content}`

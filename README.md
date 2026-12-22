@@ -66,10 +66,33 @@ npm run lint
 
 Os nomes nos arquivos de Docker, Jenkins e cPanel foram ajustados para NexoDesk. O diretório de dados em produção é `../nexodesk-db`. A implantação **não foi configurada nem testada** nesta etapa.
 
+## Testes automatizados dos chamados
+
+Instale o navegador uma vez e execute a suíte Playwright:
+
+```powershell
+npx playwright install chromium
+npm run test:e2e
+```
+
+A suíte abre um servidor exclusivo em `http://127.0.0.1:3101`, com um banco novo e anexos próprios em `.e2e/run-<id>/data` a cada execução. A compilação usa `.next-e2e`. O preview na porta 3001 e os dados de demonstração em `data/` são preservados. A porta 3101 precisa estar livre; os testes não reutilizam um servidor existente.
+
+São cobertos abertura de chamados de TI e manutenção com anexo, atendimento e respostas de solicitante e administrador, peças e serviços, assinatura obrigatória, encerramento e reabertura, PT/EN e acompanhamento em tela de celular. Os PDFs são lidos para verificar conteúdo, valores, imagens e filtros de unidade/situação. Falhas de geração são simuladas para conferir o aviso e a recuperação por nova tentativa; os demais fluxos usam o servidor real.
+
+Para acompanhar a execução, use `npm run test:e2e:headed` ou `npm run test:e2e:ui`. Para validar a mesma suíte com build de produção isolado:
+
+```powershell
+$env:E2E_SERVER_MODE = "production"
+npm run test:e2e
+Remove-Item Env:E2E_SERVER_MODE
+```
+
+O relatório pode ser aberto com `npx playwright show-report`. Capturas e traces de falhas ficam em `test-results/`; relatório, bancos e arquivos temporários são ignorados pelo Git. As fixtures criam apenas cadastros mínimos e o administrador local de teste. `NEXODESK_E2E` e `NEXODESK_DATA_DIR` são configurados automaticamente pelo runner, sem exigir alterações no `.env`.
+
 ## Próximos passos
 
 1. Avaliar a nova página inicial e ajustar a identidade visual conforme o retorno.
-2. Revisar o fluxo de abertura, acompanhamento e atendimento de chamados.
+2. Manter os testes de abertura, acompanhamento e atendimento nas próximas alterações.
 3. Desenvolver melhorias próprias, uma entrega por vez.
 4. Preparar a demonstração e a apresentação no portfólio.
 

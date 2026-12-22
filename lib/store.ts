@@ -547,12 +547,15 @@ export async function addTicketMessage(
   const ticket = db.prepare("SELECT * FROM tickets WHERE id = ?").get(id) as Row | undefined;
   if (!ticket) return null;
   const now = new Date().toISOString();
+  // Replies add to the history; only an explicit transition changes status.
   const status =
-    input.action === "close"
-      ? "closed"
-      : ticket.assigned_to
-        ? "in_progress"
-        : "open";
+    input.action === "message"
+      ? String(ticket.status)
+      : input.action === "close"
+        ? "closed"
+        : ticket.assigned_to
+          ? "in_progress"
+          : "open";
   const messageId = randomUUID();
   inTransaction(() => {
     db.prepare(
