@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">Rede e estação de trabalho</title>
+  <desc id="desc">Ilustração de demonstração com monitor, roteador e conexões de rede. Não representa equipamento real.</desc>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#dae2e8"/></pattern>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#183a60"/><stop offset="1" stop-color="#245b91"/></linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="28" fill="#f6f3eb"/>
+  <rect x="24" y="24" width="752" height="452" rx="20" fill="url(#grid)"/>
+  <rect x="38" y="32" width="46" height="46" rx="14" fill="#dceaf9"/>
+  <path d="M49 47h24v17H49zM55 69h12M61 64v5" fill="none" stroke="#2868a7" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="100" y="52" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#52708c">SUPORTE DE TI</text>
+  <text x="100" y="77" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#183a60">Rede e estação de trabalho</text>
+  <ellipse cx="399" cy="385" rx="288" ry="21" fill="#e1e7e9"/>
+  <path d="M430 332v34c0 10 8 18 18 18h170c10 0 18-8 18-18v-30" fill="none" stroke="#8eb4d5" stroke-width="5" stroke-linecap="round" stroke-dasharray="9 9"/>
+  <rect x="126" y="132" width="420" height="226" rx="17" fill="#ccdbea"/>
+  <rect x="119" y="124" width="420" height="226" rx="17" fill="#183a60"/>
+  <rect x="132" y="137" width="394" height="185" rx="8" fill="url(#screen)"/>
+  <circle cx="329" cy="336" r="4" fill="#8dbbe2"/>
+  <path d="M301 350h56l8 27h-72z" fill="#a9bfd3"/>
+  <rect x="272" y="376" width="114" height="10" rx="5" fill="#183a60"/>
+  <rect x="155" y="159" width="174" height="138" rx="10" fill="#ffffff" opacity=".08"/>
+  <circle cx="174" cy="179" r="4" fill="#88b7dd"/>
+  <rect x="188" y="175" width="77" height="7" rx="3.5" fill="#d1e5f7"/>
+  <rect x="170" y="199" width="137" height="6" rx="3" fill="#8dbbe2" opacity=".5"/>
+  <rect x="170" y="215" width="115" height="6" rx="3" fill="#8dbbe2" opacity=".35"/>
+  <rect x="170" y="231" width="128" height="6" rx="3" fill="#8dbbe2" opacity=".35"/>
+  <rect x="170" y="257" width="84" height="23" rx="7" fill="#b9d9f4"/>
+  <path d="M349 264h29v-22h32v-32h29v-23h55" fill="none" stroke="#aed3f3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M349 288h145M349 288V173" fill="none" stroke="#6c99c0" stroke-width="1.5" opacity=".5"/>
+  <circle cx="378" cy="242" r="5" fill="#f6f3eb"/><circle cx="410" cy="210" r="5" fill="#f6f3eb"/><circle cx="439" cy="187" r="5" fill="#f6f3eb"/>
+  <path d="M580 309v-67M692 309v-67" stroke="#183a60" stroke-width="8" stroke-linecap="round"/>
+  <rect x="562" y="300" width="148" height="59" rx="14" fill="#fdfcf8" stroke="#a9bfd3" stroke-width="2"/>
+  <rect x="572" y="341" width="128" height="9" rx="4.5" fill="#dce7ef"/>
+  <circle cx="583" cy="324" r="4" fill="#4c89bd"/><circle cx="597" cy="324" r="4" fill="#91b4cf"/><circle cx="611" cy="324" r="4" fill="#91b4cf"/>
+  <path d="M611 208c14-14 36-14 50 0M619 220c9-9 25-9 34 0M628 231c5-5 11-5 16 0" fill="none" stroke="#4c89bd" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="636" cy="243" r="4" fill="#4c89bd"/>
+  <rect x="38" y="426" width="724" height="38" rx="12" fill="#e8edf1"/>
+  <circle cx="59" cy="445" r="5" fill="#477cab"/>
+  <text x="73" y="450" font-family="Arial, sans-serif" font-size="13" fill="#345875">Ilustração de demonstração</text>
+  <text x="737" y="450" text-anchor="end" font-family="Arial, sans-serif" font-size="11" letter-spacing="1.4" fill="#698298">CENÁRIO FICTÍCIO</text>
+</svg>

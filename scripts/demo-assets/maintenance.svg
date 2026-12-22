@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">Sistema de climatização</title>
+  <desc id="desc">Ilustração de demonstração com aparelho de ar-condicionado e fluxo de ar em um ambiente esquemático. Não representa equipamento real.</desc>
+  <defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#dae2e8"/></pattern></defs>
+  <rect width="800" height="500" rx="28" fill="#f6f3eb"/>
+  <rect x="24" y="24" width="752" height="452" rx="20" fill="url(#grid)"/>
+  <rect x="38" y="32" width="46" height="46" rx="14" fill="#dceaf9"/>
+  <path d="M61 43v25M50 49l22 13M50 62l22-13M57 45l4 4 4-4M57 66l4-4 4 4" fill="none" stroke="#2868a7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="100" y="52" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#52708c">MANUTENÇÃO PREDIAL</text>
+  <text x="100" y="77" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#183a60">Sistema de climatização</text>
+  <rect x="113" y="110" width="574" height="282" rx="20" fill="#edf1ef" stroke="#d7e1e7" stroke-width="2"/>
+  <path d="M114 365h572" stroke="#d3dee6" stroke-width="2"/>
+  <rect x="180" y="147" width="375" height="107" rx="21" fill="#cfdee9"/>
+  <rect x="173" y="139" width="375" height="107" rx="21" fill="#ffffff" stroke="#a8bfd2" stroke-width="2"/>
+  <path d="M193 211h335v15c0 6-5 11-11 11H204c-6 0-11-5-11-11z" fill="#183a60"/>
+  <path d="M208 220h304M214 229h292" stroke="#80a9ca" stroke-width="2" stroke-linecap="round"/>
+  <path d="M194 160h269" stroke="#e3ebf2" stroke-width="3" stroke-linecap="round"/>
+  <rect x="485" y="159" width="42" height="29" rx="7" fill="#edf4fa"/>
+  <text x="506" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#427eaf">22°</text>
+  <circle cx="472" cy="178" r="3" fill="#5c9bc9"/>
+  <path d="M247 259c0 18-18 27-18 44s18 26 18 43M319 259c0 18-18 27-18 44s18 26 18 43M392 259c0 18-18 27-18 44s18 26 18 43M465 259c0 18-18 27-18 44s18 26 18 43" fill="none" stroke="#8fb8d7" stroke-width="5" stroke-linecap="round"/>
+  <path d="M240 340l7 9 7-9M312 340l7 9 7-9M385 340l7 9 7-9M458 340l7 9 7-9" fill="none" stroke="#8fb8d7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="579" y="200" width="67" height="106" rx="13" fill="#fffdf8" stroke="#b6c9d9" stroke-width="2"/>
+  <rect x="589" y="211" width="47" height="40" rx="6" fill="#dcebf6"/>
+  <path d="M612 219v24M602 225l20 12M602 237l20-12" stroke="#427eaf" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="613" cy="272" r="8" fill="#cfdfeb"/>
+  <path d="M613 267v10M608 272h10" stroke="#427eaf" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="592" y="289" width="14" height="4" rx="2" fill="#c4d3df"/><rect x="620" y="289" width="14" height="4" rx="2" fill="#c4d3df"/>
+  <rect x="38" y="426" width="724" height="38" rx="12" fill="#e8edf1"/>
+  <circle cx="59" cy="445" r="5" fill="#477cab"/>
+  <text x="73" y="450" font-family="Arial, sans-serif" font-size="13" fill="#345875">Ilustração de demonstração</text>
+  <text x="737" y="450" text-anchor="end" font-family="Arial, sans-serif" font-size="11" letter-spacing="1.4" fill="#698298">CENÁRIO FICTÍCIO</text>
+</svg>
