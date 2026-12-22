@@ -156,9 +156,10 @@ export async function GET(request: Request) {
             db.tickets,
             {
               type: searchParams.get("type") ?? undefined,
-              status: searchParams.get("status") ?? undefined,
+              // The report form sends an empty value for "all statuses".
+              status: status === "" ? "all" : status ?? undefined,
               criticality: searchParams.get("criticality") ?? undefined,
-              unit: searchParams.get("unit") ?? undefined,
+              unit: unitId,
               assignee: searchParams.get("assignee") ?? undefined,
               from: searchParams.get("from") ?? undefined,
               to: searchParams.get("to") ?? undefined,
