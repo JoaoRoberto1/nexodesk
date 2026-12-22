@@ -6,7 +6,9 @@ Plataforma de gestão de chamados, suporte técnico e solicitações internas, c
 
 Base importada e nome visível ajustado para NexoDesk. Os módulos e a estrutura das telas seguem a base inicial; as personalizações são feitas em etapas pequenas, com revisão antes de ampliar o escopo.
 
-O seletor de tema oferece **Claro**, **Escuro** e **Sistema** em português e inglês. Novos visitantes começam no tema claro; a escolha é salva no navegador. O tema escuro usa superfícies em azul acinzentado, com separação entre fundo, cards e campos. Se o armazenamento estiver indisponível, a troca continua funcionando durante a sessão da página.
+A página inicial agora destaca a abertura de chamados e permite consultar o andamento diretamente pela matrícula. Um guia curto orienta o envio; denúncias e acesso da equipe ficam em áreas próprias. Os textos estão disponíveis em PT/EN e respeitam os módulos habilitados.
+
+Os controles de **Claro/Escuro** e **PT-BR/EN** usam toggles com movimento elástico: clicar em qualquer parte alterna a opção. O botão ao lado do tema permite seguir o **Sistema**. Novos visitantes começam no tema claro; a escolha é salva no navegador. O tema escuro usa superfícies em azul acinzentado, com separação entre fundo, cards e campos. Se o armazenamento estiver indisponível, a troca continua funcionando durante a sessão da página. A troca de idioma preserva a página, os parâmetros de consulta e a seção atual.
 
 A aplicação usa Next.js, React, TypeScript, Tailwind CSS e SQLite. Esta etapa foi verificada com Node.js **v26.15.1**.
 
@@ -36,6 +38,8 @@ Build e verificações no navegador concluídos: páginas em PT/EN, formulários
 
 Os temas também foram verificados no desktop e no celular: seleção por teclado, preferência salva, acompanhamento do sistema, sincronização entre abas, armazenamento bloqueado e contraste de textos e campos representativos.
 
+A nova página inicial foi verificada em PT/EN, nos dois temas e em larguras de 320 a 1440 pixels. Foram conferidos os links de abertura, acompanhamento, denúncias e painel, além da consulta por matrícula e da mensagem de erro ao enviar um valor inválido por Enter.
+
 Para repetir a compilação e executar a análise estática:
 
 ```powershell
@@ -47,7 +51,7 @@ Os nomes nos arquivos de Docker, Jenkins e cPanel foram ajustados para NexoDesk.
 
 ## Próximos passos
 
-1. Definir a identidade visual e revisar a primeira tela.
+1. Avaliar a nova página inicial e ajustar a identidade visual conforme o retorno.
 2. Revisar o fluxo de abertura, acompanhamento e atendimento de chamados.
 3. Desenvolver melhorias próprias, uma entrega por vez.
 4. Preparar a demonstração e a apresentação no portfólio.
